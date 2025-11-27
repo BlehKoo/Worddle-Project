@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORDDLE</title>
+    <link rel="stylesheet" href="./styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <section id="title" class="title">
+        <h1>WORDDLE</h1>
+    </section>
+
+    <span class="errorpopup centre" id="errorpopup"></span>
+
+    <div class="finishpopup centre border" id="finishpopup">
+        <h2 id="status">GAME OVER!</h2>
+        <p id="message">Tough Luck...</p>
+    </div>
+
+    <section id = "gameboard" class="gameboard">
+        <% for (i=0; i < 6; i++) { %>
+            <% var name = `row${i.toString()}` %>
+
+            <div class="row" id=<%=name%>>
+
+                <% for (n=0; n<5; n++) { %>
+                    <% var name = `tile${n.toString()}` %>
+                    <div id=<%=name%> class="tile border">
+                        <span id="letter"></span>
+                    </div>
+
+                <% } %>
+            </div>
+        <% } %>
+    </section>
+
+    <section class="finished">
+        <p class="corrword"></p>
+        <form action="/" method="get">
+            <button type="submit" class="button border" formaction="">Play Again</button>
+        </form>
+    </section>
+
+    <script type="module" src="./program/new.js" charset="UTF-8"></script>
+</body>
+</html>
